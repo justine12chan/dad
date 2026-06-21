@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Father's Day</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Cormorant+SC:wght@300;400;600&family=IM+Fell+English+SC&family=Unna:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="father-and-son.png" type="image/x-icon">
+</head>
+<body>
+
+<canvas id="grain"></canvas>
+<div id="progress-bar"></div>
+<div id="cursor-dot"></div>
+
+<!-- Fixed decorative frame -->
+<div class="frame" aria-hidden="true">
+  <div class="frame-corner tl"></div>
+  <div class="frame-corner tr"></div>
+  <div class="frame-corner bl"></div>
+  <div class="frame-corner br"></div>
+</div>
+
+<!-- Hidden audio element — autoplays via JS -->
+<audio id="aud" preload="metadata"></audio>
+
+<!-- Floating pause/play button -->
+<button class="float-audio-btn" id="floatBtn" onclick="togglePlay()" aria-label="Pause or play music">
+  <svg class="ico-play"  viewBox="0 0 24 24"><path d="M8 5.14v14l11-7z"/></svg>
+  <svg class="ico-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+</button>
+
+<div class="page">
+
+  <!-- ══ MASTHEAD ══ -->
+  <header class="masthead">
+    <p class="masthead-title">The Finest Man I Know</p>
+    <div class="rule-diamond">
+      <div class="rule-line"></div>
+      <div class="rule-small"></div>
+      <div class="rule-diamond-shape"></div>
+      <div class="rule-small"></div>
+      <div class="rule-line r"></div>
+    </div>
+  </header>
+
+  <!-- ══ HERO ══ -->
+  <div class="hero-block">
+    <h1 class="hero-title" data-text="Happy Father's Day">Happy<br>Father's Day</h1>
+    <div class="hero-drop-cap-line">
+      <div class="rule-line" style="max-width:60px"></div>
+      <span>For the man who gave me everything</span>
+      <div class="rule-line r" style="max-width:60px"></div>
+    </div>
+  </div>
+
+  <!-- ══ INTRO ══ -->
+  <div class="intro-para">
+    <p class="intro-text">
+      <b>Dad</b> — I've spent years benefiting from your sacrifices, your guidance. So instead of letting another Father's Day pass with just a simple greeting, I wanted to give you something more. A place where every word comes straight from my heart.
+    </p>
+  </div>
+
+  <div class="ornament-divider">· &nbsp; · &nbsp; ✦ &nbsp; · &nbsp; ·</div>
+
+  <!-- ══ MEMORY 1 ══ -->
+  <div class="mem" data-num="I">
+    <div class="mem-frame reveal from-left">
+      <div class="mem-img">
+        <!-- ★ your image 1 -->
+        <img src="IMAGE_1.jpg" alt="Memory 1">
+      </div>
+      <!-- ★ your caption -->
+      <p class="mem-photo-caption">a memory I carry with me</p>
+    </div>
+    <div class="mem-copy reveal from-right">
+      <p class="mem-num">I.</p>
+      <div class="mem-rule-short"></div>
+      <!-- ★ your heading & text -->
+      <h2 class="mem-heading">The man who <em>never quit</em></h2>
+      <p class="mem-body">
+        You never made a show of it. You just kept going — through every hard morning, every exhausting day, every moment when stopping would've been easier. I saw it all.
+      </p>
+    </div>
+  </div>
+
+  <!-- ══ MEMORY 2 ══ -->
+  <div class="mem r" data-num="II">
+    <div class="mem-frame reveal from-right">
+      <div class="mem-img">
+        <!-- ★ your image 2 -->
+        <img src="IMAGE_2.jpg" alt="Memory 2">
+      </div>
+      <p class="mem-photo-caption">the lessons that shaped me</p>
+    </div>
+    <div class="mem-copy reveal from-left">
+      <p class="mem-num">II.</p>
+      <div class="mem-rule-short"></div>
+      <h2 class="mem-heading">What you <em>taught me</em></h2>
+      <p class="mem-body">
+        Not always in words — most of the time, just by watching you. How to be steady. How to work hard without complaint. How to treat people right. All of it came from you.
+      </p>
+    </div>
+  </div>
+
+  <!-- ══ MEMORY 3 ══ -->
+  <div class="mem" data-num="III">
+    <div class="mem-frame reveal from-left">
+      <div class="mem-img">
+        <!-- ★ your image 3 -->
+        <img src="IMAGE_3.jpg" alt="Memory 3">
+      </div>
+      <p class="mem-photo-caption">just us, the way it always was</p>
+    </div>
+    <div class="mem-copy reveal from-right">
+      <p class="mem-num">III.</p>
+      <div class="mem-rule-short"></div>
+      <h2 class="mem-heading">You always <em>found a way</em></h2>
+      <p class="mem-body">
+        I never once saw you struggle. Not really — not in a way you let me see. Whatever I wanted, whatever I needed, you found a way to give it to me. From the time I was a kid until now, that never changed.
+      </p>
+    </div>
+  </div>
+
+  <!-- ══ MEMORY 4 ══ -->
+  <div class="mem r" data-num="IV">
+    <div class="mem-frame reveal from-right">
+      <div class="mem-img">
+        <!-- ★ your image 4 -->
+        <img src="IMAGE_4.jpg" alt="Memory 4">
+      </div>
+      <p class="mem-photo-caption">everything you gave without asking</p>
+    </div>
+    <div class="mem-copy reveal from-left">
+      <p class="mem-num">IV.</p>
+      <div class="mem-rule-short"></div>
+      <h2 class="mem-heading">Your <em>sacrifice</em></h2>
+      <p class="mem-body">
+        I understand now what you gave up. The years of grinding so I could have a better start. I don't take it lightly. I never will.
+      </p>
+    </div>
+  </div>
+
+  <!-- ══ MEMORY 5 ══ -->
+  <div class="mem" data-num="V">
+    <div class="mem-frame reveal from-left">
+      <div class="mem-img">
+        <!-- ★ your image 5 -->
+        <img src="IMAGE_5.jpg" alt="Memory 5">
+      </div>
+      <p class="mem-photo-caption">still my greatest example</p>
+    </div>
+    <div class="mem-copy reveal from-right">
+      <p class="mem-num">V.</p>
+      <div class="mem-rule-short"></div>
+      <h2 class="mem-heading">My first <em>role model</em></h2>
+      <p class="mem-body">
+        Before I knew what kind of man I wanted to become — I already had the answer. It was always you, Dad. It always will be.
+      </p>
+    </div>
+  </div>
+
+  <!-- ══ 3×3 PHOTO WALL ══ -->
+  <div class="ornament-divider reveal from-below">· &nbsp; · &nbsp; ✦ &nbsp; · &nbsp; ·</div>
+
+  <section class="photo-wall reveal from-below">
+    <p class="photo-wall-label">Moments with you</p>
+    <div class="photo-grid">
+      <div class="grid-cell"><div class="cell-photo"><img src="GRID_1.jpg" alt=""></div></div>
+      <div class="grid-cell"><div class="cell-photo"><img src="GRID_2.jpg" alt=""></div></div>
+      <div class="grid-cell"><div class="cell-photo"><img src="GRID_3.jpg" alt=""></div></div>
+      <div class="grid-cell"><div class="cell-photo"><img src="GRID_4.jpg" alt=""></div></div>
+      <div class="grid-cell"><div class="cell-photo"><img src="GRID_5.jpg" alt=""></div></div>
+      <div class="grid-cell"><div class="cell-photo"><img src="GRID_6.jpg" alt=""></div></div>
+      <div class="grid-cell"><div class="cell-photo"><img src="GRID_7.jpg" alt=""></div></div>
+      <div class="grid-cell"><div class="cell-photo"><img src="GRID_8.jpg" alt=""></div></div>
+      <div class="grid-cell"><div class="cell-photo"><img src="GRID_9.jpg" alt=""></div></div>
+    </div>
+  </section>
+
+  <!-- ══ FINAL MESSAGE ══ -->
+  <div class="final-msg reveal from-below">
+    <div class="final-msg-rule">
+      <div class="rule-line"></div>
+      <div class="rule-diamond-shape" style="width:6px;height:6px;margin:0 12px"></div>
+      <div class="rule-line r"></div>
+    </div>
+    <p class="final-msg-eyebrow">A last thing</p>
+    <p class="final-msg-text">
+      No matter where life takes me, every road leads back to you. Thank you for being my constant — my compass. I love you, Dad. Happy Father's Day.
+    </p>
+    <p class="final-msg-sig">— Justine</p>
+
+    <!-- ★ Kim's poem — same style as Justine's message above -->
+    <div class="thankyou-note">
+      <p class="thankyou-body">
+        Thank you for all of the little things<br>
+        And all of the big things<br>
+        For everything I see<br>
+        And all that I don't<br>
+        Thank you doesn't even come close
+      </p>
+      <p class="thankyou-sig">— kimbrew</p>
+    </div>
+  </div>
+
+  <!-- ══ FINAL BUTTON + REVEAL CARD ══ -->
+  <div class="final-button-wrap reveal from-below">
+    <button class="reveal-btn" id="revealBtn" type="button">
+      <span class="reveal-btn-label">One more thing</span>
+      <span class="reveal-btn-arrow">↓</span>
+    </button>
+  </div>
+
+  <div class="bestdad-overlay" id="bestdadOverlay">
+    <div class="bestdad-particles" id="bestdadParticles"></div>
+    <div class="bestdad-card" id="bestdadCard">
+      <button class="bestdad-close" id="bestdadClose" type="button" aria-label="Close">✕</button>
+      <div class="bestdad-corner tl"></div>
+      <div class="bestdad-corner tr"></div>
+      <div class="bestdad-corner bl"></div>
+      <div class="bestdad-corner br"></div>
+      <p class="bestdad-eyebrow">✦ &nbsp; Certified &nbsp; ✦</p>
+      <h2 class="bestdad-line1">Happy</h2>
+      <h2 class="bestdad-title">Father's Day</h2>
+      <div class="bestdad-rule">
+        <div class="rule-line"></div>
+        <div class="rule-diamond-shape" style="width:6px;height:6px;margin:0 10px"></div>
+        <div class="rule-line r"></div>
+      </div>
+      <p class="bestdad-best">Best Dad in the World</p>
+      <p class="bestdad-foot">— with all my love, Justine and Kim</p>
+    </div>
+  </div>
+
+</div><!-- /page -->
+
+<script src="script.js"></script>
+</body>
+</html>
